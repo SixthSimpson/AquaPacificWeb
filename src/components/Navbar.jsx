@@ -1,9 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "../assets/Bryson_logo_transparent.png"
 import { NavLink, Link } from "react-router-dom";
 import Button from "./Button.jsx";
 
+const links = [
+  ["/services", "Services"],
+  ["/pricing", "Pricing"],
+  ["/gallery", "Gallery"],
+  ["/reviews", "Reviews"],
+  ["/contact", "Contact"],
+];
+
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const closeMenu = () => setOpen(false);
+
   const linkStyle = ({ isActive }) => ({
     opacity: isActive ? 1 : 0.9,
     border: isActive ? "1px solid rgba(54,194,255,.35)" : "1px solid transparent",
@@ -14,32 +25,53 @@ export default function Navbar() {
     <header className="nav">
       <div className="container">
         <div className="nav-inner">
-        <Link to="/" className="brand">
+          <Link to="/" className="brand">
             <img
-                src={logo}
-                alt="Aqua Pacific Pool & Spa"
-                className="brand-logo"
+              src={logo}
+              alt="Aqua Pacific Pool & Spa"
+              className="brand-logo"
             />
             <span className="brand-text">
-                <div className="brand-name">Aqua Pacific Pool & Spa</div>
-                <div className="brand-tagline">Crystal-clear water, fast</div>
+              <div className="brand-name">Aqua Pacific Pool & Spa</div>
+              <div className="brand-tagline">Crystal-clear water, fast</div>
             </span>
-        </Link>
+          </Link>
 
           <nav className="nav-links">
-            <NavLink to="/services" style={linkStyle}>Services</NavLink>
-            <NavLink to="/pricing" style={linkStyle}>Pricing</NavLink>
-            <NavLink to="/gallery" style={linkStyle}>Gallery</NavLink>
-            <NavLink to="/reviews" style={linkStyle}>Reviews</NavLink>
-            <NavLink to="/contact" style={linkStyle}>Contact</NavLink>
+            {links.map(([to, label]) => (
+              <NavLink key={to} to={to} style={linkStyle}>{label}</NavLink>
+            ))}
           </nav>
 
           <div className="nav-cta">
             <Button href="tel:+13105914768">Call</Button>
             <Button variant="primary" to="/contact">Free Quote</Button>
           </div>
+
+          <button
+            type="button"
+            className={`nav-toggle${open ? " is-open" : ""}`}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-menu" className={`nav-mobile${open ? " is-open" : ""}`}>
+        {links.map(([to, label]) => (
+          <NavLink key={to} to={to} className="nav-mobile-link" onClick={closeMenu}>{label}</NavLink>
+        ))}
+        <div className="nav-mobile-cta">
+          <Button href="tel:+13105914768" onClick={closeMenu}>Call</Button>
+          <Button variant="primary" to="/contact" onClick={closeMenu}>Free Quote</Button>
+        </div>
+      </nav>
     </header>
   );
 }
