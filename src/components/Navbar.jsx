@@ -1,6 +1,7 @@
 import React from "react";
 import logo from "../assets/Bryson_logo_transparent.png"
 import { NavLink, Link } from "react-router-dom";
+import Button from "./Button.jsx";
 
 export default function Navbar() {
   const linkStyle = ({ isActive }) => ({
@@ -34,8 +35,8 @@ export default function Navbar() {
           </nav>
 
           <div className="nav-cta">
-            <a className="btn" href="tel:+13105914768">Call</a>
-            <Link className="btn btn-primary" to="/contact">Free Quote</Link>
+            <Button href="tel:+13105914768">Call</Button>
+            <Button variant="primary" to="/contact">Free Quote</Button>
           </div>
         </div>
       </div>

@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Section from "../components/Section.jsx";
 import Button from "../components/Button.jsx";
 
@@ -16,8 +15,8 @@ export default function Home() {
             </p>
 
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-              <Link to="/services" className="btn">See Services</Link>
+              <Button variant="primary" to="/contact" arrow>Get Free Quote</Button>
+              <Button to="/services">See Services</Button>
             </div>
 
             <div className="kpi-row">
@@ -46,8 +45,8 @@ export default function Home() {
               <h3 style={{ marginTop: 0 }}>Free Quote</h3>
               <p>Text a photo of your pool + address. Get a free estimate for service or repairs—no obligation.</p>
               <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-                <a className="btn" href="sms:+13105914768">Text</a>
-                <a className="btn" href="mailto:brysongalindo@me.com">Email</a>
+                <Button href="sms:+13105914768">Text</Button>
+                <Button href="mailto:brysongalindo@me.com">Email</Button>
               </div>
             </div>
           </div>
@@ -79,8 +78,8 @@ export default function Home() {
         subtitle="Send your address + pool size (and a photo if it's green). We'll get you a free quote fast—no obligation."
       >
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link to="/contact" className="btn btn-primary">Get Free Quote</Link>
-          <a className="btn" href="tel:+13105914768">Call Now</a>
+          <Button variant="primary" to="/contact" arrow>Get Free Quote</Button>
+          <Button href="tel:+13105914768">Call Now</Button>
         </div>
       </Section>
     </>
