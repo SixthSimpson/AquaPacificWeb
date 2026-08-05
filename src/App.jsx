@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import BackgroundScene from "./components/BackgroundScene.jsx";
 
 import Home from "./pages/Home.jsx";
 import Services from "./pages/Services.jsx";
@@ -13,6 +14,7 @@ import Contact from "./pages/Contact.jsx";
 export default function App() {
   return (
     <BrowserRouter>
+      <BackgroundScene />
       <Navbar />
       <main className="main">
         <Routes>

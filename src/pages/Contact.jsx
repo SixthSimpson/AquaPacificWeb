@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Section from "../components/Section.jsx";
 import Button from "../components/Button.jsx";
+import { Floatie, Starfish } from "../components/PoolSprites.jsx";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -28,6 +29,9 @@ export default function Contact() {
     >
       <div className="split">
         <div className="card">
+          <div className="deco deco-starfish sprite-wiggle">
+            <Starfish size={56} />
+          </div>
           <b>Quick options</b>
           <p className="sub" style={{ marginTop: 8 }}>
             Fastest response is usually text.
@@ -46,6 +50,9 @@ export default function Contact() {
         </div>
 
         <form className="card" onSubmit={onSubmit}>
+          <div className="deco deco-floatie sprite-sway">
+            <Floatie size={64} color="#59c8f0" />
+          </div>
           <div className="row">
             <input className="input" name="name" placeholder="Name" value={form.name} onChange={onChange} required />
             <input className="input" name="phone" placeholder="Phone" value={form.phone} onChange={onChange} required />

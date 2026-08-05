@@ -1,11 +1,28 @@
 import React from "react";
 import Section from "../components/Section.jsx";
+import { PoolNoodle, Floatie, BeachBall } from "../components/PoolSprites.jsx";
 
 export default function Pricing() {
   const tiers = [
-    { name: "Basic Weekly", price: "From $___/mo", bullets: ["Chemistry balance", "Skim & baskets", "Brush walls"] },
-    { name: "Standard Weekly", price: "From $___/mo", bullets: ["Everything in Basic", "Vacuum as needed", "Equipment check"] },
-    { name: "Premium Weekly", price: "From $___/mo", bullets: ["Everything in Standard", "Filter schedule support", "Priority scheduling"] },
+    {
+      name: "Basic Weekly",
+      price: "From $___/mo",
+      icon: <PoolNoodle size={46} />,
+      bullets: ["Chemistry balance", "Skim & baskets", "Brush walls"],
+    },
+    {
+      name: "Standard Weekly",
+      price: "From $___/mo",
+      icon: <Floatie size={46} />,
+      featured: true,
+      bullets: ["Everything in Basic", "Vacuum as needed", "Equipment check"],
+    },
+    {
+      name: "Premium Weekly",
+      price: "From $___/mo",
+      icon: <BeachBall size={46} />,
+      bullets: ["Everything in Standard", "Filter schedule support", "Priority scheduling"],
+    },
   ];
 
   return (
@@ -15,7 +32,9 @@ export default function Pricing() {
     >
       <div className="grid">
         {tiers.map((t) => (
-          <div className="item" key={t.name}>
+          <div className={`item${t.featured ? " tier-featured" : ""}`} key={t.name}>
+            {t.featured && <span className="tier-badge">Most Popular</span>}
+            <div className="item-icon sprite-bob">{t.icon}</div>
             <h3 style={{ marginBottom: 6 }}>{t.name}</h3>
             <div style={{ fontSize: 18, fontWeight: 800, marginBottom: 10 }}>{t.price}</div>
             <ul style={{ margin: 0, paddingLeft: 18, color: "var(--muted)" }}>
