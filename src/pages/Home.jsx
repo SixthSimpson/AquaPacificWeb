@@ -10,10 +10,7 @@ export default function Home() {
       <div className="hero">
         <div className="container hero-grid">
           <div className="card">
-            <div className="deco deco-ball sprite-bob">
-              <div className="sprite-spin"><BeachBall size={86} /></div>
-            </div>
-            <h1 className="h1">Restore crystal-clear pool water fast.</h1>
+            <h1 className="h1">Restore Crystal-Clear Pool Water Fast.</h1>
             <p className="sub">
               Weekly maintenance, green-to-cleanups, chemistry balancing, and equipment checks.
               Reliable service that keeps your pool swim-ready. <strong style={{ color: "var(--brand)" }}>Free quotes</strong> for all services and repairs.
@@ -28,17 +25,17 @@ export default function Home() {
               <div className="kpi">
                 <span className="kpi-icon sprite-bob"><Bubbles size={34} /></span>
                 <b>Weekly Service</b>
-                <span>Consistent clean + balance</span>
+                <span>Consistent Clean + Balance</span>
               </div>
               <div className="kpi">
                 <span className="kpi-icon sprite-bob" style={{ animationDelay: ".6s" }}><Starfish size={32} /></span>
                 <b>Green → Clean</b>
-                <span>Rescue & restore water</span>
+                <span>Rescue & Restore Water</span>
               </div>
               <div className="kpi">
                 <span className="kpi-icon sprite-bob" style={{ animationDelay: "1.2s" }}><PoolNoodle size={34} /></span>
-                <b>Equipment Checks</b>
-                <span>Filter, pump, leaks</span>
+                <b>Repairs and Installations</b>
+                <span>Filters, Pumps, Heaters</span>
               </div>
             </div>
           </div>
@@ -58,7 +55,7 @@ export default function Home() {
               <p>Text a photo of your pool + address. Get a free estimate for service or repairs—no obligation.</p>
               <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
                 <Button href="sms:+13105914768">Text</Button>
-                <Button href="mailto:brysongalindo@me.com">Email</Button>
+                <Button href="mailto:galindobryson5@gmail.com">Email</Button>
               </div>
             </div>
           </div>

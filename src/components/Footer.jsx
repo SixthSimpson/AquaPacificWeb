@@ -20,7 +20,7 @@ export default function Footer() {
             <img
               src={logo}
               alt="Aqua Pacific Pool & Spa"
-              style={{ height: 40, width: "auto", opacity: 0.9, borderRadius: 6 }}
+              style={{ height: 60, width: "auto", opacity: 0.9, borderRadius: 4 }}
             />
             <b style={{ fontSize: 16 }}>Aqua Pacific Pool & Spa</b>
           </div>
