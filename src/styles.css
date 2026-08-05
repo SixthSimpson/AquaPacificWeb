@@ -520,10 +520,66 @@
     padding: 90px 0 50px;
   }
   .hero-grid{
+    position: relative;
     display:grid;
     grid-template-columns: 1.3fr .7fr;
     gap: 28px;
     align-items: stretch;
+  }
+
+  /* ---- Cloud banner (family owned & operated) ---- */
+  .cloud-banner{
+    position: absolute;
+    top: -74px;
+    left: -10px;
+    width: 212px;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .cloud-banner-inner{
+    position: relative;
+    animation: cloud-float 9s ease-in-out infinite;
+  }
+  @keyframes cloud-float{
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(7px, -7px); }
+  }
+  .cloud-banner-shape{
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(12,60,100,.16));
+  }
+  .cloud-banner-text{
+    position: absolute;
+    top: 25%;
+    left: 12%;
+    right: 12%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    text-align: center;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .cloud-banner-text strong{
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .cloud-banner-eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brand);
   }
 
   .h1{
@@ -907,6 +963,14 @@
     .split{ grid-template-columns:1fr; }
     .grid{ grid-template-columns: 1fr; }
     .deco-ball{ top: -26px; right: -8px; }
+    /* no sky gap above the card on narrow screens — let the cloud
+       take its own row at the top of the hero instead */
+    .cloud-banner{
+      position: static;
+      order: -1;
+      width: 208px;
+      margin: 0 auto -4px;
+    }
   }
 
   @media (max-width: 700px){

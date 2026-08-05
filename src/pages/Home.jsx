@@ -1,6 +1,7 @@
 import React from "react";
 import Section from "../components/Section.jsx";
 import Button from "../components/Button.jsx";
+import CloudBanner from "../components/CloudBanner.jsx";
 import { BeachBall, Floatie, Starfish, Bubbles, PoolNoodle } from "../components/PoolSprites.jsx";
 
 export default function Home() {
@@ -61,6 +62,8 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <CloudBanner />
         </div>
       </div>
 
