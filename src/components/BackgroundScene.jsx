@@ -92,10 +92,12 @@ export default function BackgroundScene() {
         {/* sky */}
         <rect width="1440" height="900" fill="url(#scene-sky)" />
 
-        {/* sun */}
-        <g className="scene-sun">
-          <circle cx="1120" cy="200" r="170" fill="url(#scene-sun-glow)" />
-          <circle cx="1120" cy="200" r="56" fill="#ffe27a" />
+        {/* sun (outer group repositions on narrow screens) */}
+        <g className="scene-sun-pos">
+          <g className="scene-sun">
+            <circle cx="1120" cy="200" r="170" fill="url(#scene-sun-glow)" />
+            <circle cx="1120" cy="200" r="56" fill="#ffe27a" />
+          </g>
         </g>
 
         {/* gulls drifting across the sky */}
@@ -114,17 +116,23 @@ export default function BackgroundScene() {
         <path className="scene-wave-2" d={wavePath(7, 240, 648)} fill="rgba(255,255,255,.22)" />
 
         {/* Santa Monica pier ferris wheel */}
-        <FerrisWheel />
+        <g className="scene-wheel-pos">
+          <FerrisWheel />
+        </g>
 
         {/* the beach */}
         <path d="M0 812 Q 360 778 720 800 T 1440 792 L 1440 900 L 0 900 Z" fill="url(#scene-sand)" />
 
         {/* palms framing the shot */}
-        <g transform="translate(95 895) scale(1.45)">
-          <Palm className="scene-palm" />
+        <g className="scene-palm-pos-l">
+          <g transform="translate(95 895) scale(1.45)">
+            <Palm className="scene-palm" />
+          </g>
         </g>
-        <g transform="translate(1350 900) scale(-1.75 1.75)">
-          <Palm className="scene-palm scene-palm-r" />
+        <g className="scene-palm-pos-r">
+          <g transform="translate(1350 900) scale(-1.75 1.75)">
+            <Palm className="scene-palm scene-palm-r" />
+          </g>
         </g>
       </svg>
     </div>
