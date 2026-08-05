@@ -1,5 +1,6 @@
 import React from "react";
 import Section from "../components/Section.jsx";
+import { StarRating } from "../components/PoolSprites.jsx";
 
 export default function Reviews() {
   const reviews = [
@@ -13,6 +14,7 @@ export default function Reviews() {
       <div className="grid">
         {reviews.map((r) => (
           <div className="item" key={r.name}>
+            <StarRating />
             <h3 style={{ marginTop: 0 }}>{r.name}</h3>
             <p>“{r.text}”</p>
           </div>
