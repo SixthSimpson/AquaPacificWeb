@@ -1,6 +1,6 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import logo from "../assets/Bryson_logo_transparent.png";
+import Button from "./Button.jsx";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -25,9 +25,9 @@ export default function Footer() {
         <div className="card">
           <b>Quick Links</b>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
-            <Link className="btn" to="/services">Services</Link>
-            <Link className="btn" to="/pricing">Pricing</Link>
-            <Link className="btn" to="/contact">Contact</Link>
+            <Button to="/services">Services</Button>
+            <Button to="/pricing">Pricing</Button>
+            <Button to="/contact">Contact</Button>
           </div>
           <small style={{ display: "block", marginTop: 10 }}>
             Licensed/insured: add your info here.

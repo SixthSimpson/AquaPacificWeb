@@ -33,9 +33,9 @@ export default function Contact() {
             Fastest response is usually text.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a className="btn btn-primary" href="sms:+13105914768">Text a Photo</a>
-            <a className="btn" href="tel:+13105914768">Call</a>
-            <a className="btn" href="mailto:brysongalindo@me.com">Email</a>
+            <Button variant="primary" href="sms:+13105914768">Text a Photo</Button>
+            <Button href="tel:+13105914768">Call</Button>
+            <Button href="mailto:brysongalindo@me.com">Email</Button>
           </div>
           <div className="item" style={{ marginTop: 14 }}>
             <h3 style={{ marginTop: 0 }}>What to include</h3>
@@ -68,7 +68,7 @@ export default function Contact() {
           </div>
 
           <div style={{ marginTop: 12, display: "flex", gap: 10, alignItems: "center" }}>
-            <Button variant="primary" type="submit">Send</Button>
+            <Button variant="primary" type="submit" arrow>Send</Button>
             <span style={{ color: "var(--muted)", fontSize: 13 }}>
               (We’ll wire this to email next)
             </span>
