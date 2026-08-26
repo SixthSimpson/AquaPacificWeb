@@ -3,6 +3,7 @@ import Section from "../components/Section.jsx";
 import Button from "../components/Button.jsx";
 import CloudBanner from "../components/CloudBanner.jsx";
 import { BeachBall, Floatie, Starfish, Bubbles, PoolNoodle } from "../components/PoolSprites.jsx";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "../siteConfig.js";
 
 export default function Home() {
   return (
@@ -54,8 +55,8 @@ export default function Home() {
               <h3 style={{ marginTop: 0 }}>Free Quote</h3>
               <p>Text a photo of your pool + address. Get a free estimate for service or repairs—no obligation.</p>
               <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-                <Button href="sms:+13105914768">Text</Button>
-                <Button href="mailto:galindobryson5@gmail.com">Email</Button>
+                <Button href={`sms:${CONTACT_PHONE}`}>Text</Button>
+                <Button href={`mailto:${CONTACT_EMAIL}`}>Email</Button>
               </div>
             </div>
           </div>
@@ -93,7 +94,7 @@ export default function Home() {
       >
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Button variant="primary" to="/contact" arrow>Get Free Quote</Button>
-          <Button href="tel:+13105914768">Call Now</Button>
+          <Button href={`tel:${CONTACT_PHONE}`}>Call Now</Button>
         </div>
       </Section>
     </>

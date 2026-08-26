@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import logo from "../assets/Bryson_logo_transparent.png"
 import { NavLink, Link } from "react-router-dom";
 import Button from "./Button.jsx";
+import { CONTACT_PHONE } from "../siteConfig.js";
 
 const links = [
   ["/services", "Services"],
@@ -45,7 +46,7 @@ export default function Navbar() {
           </nav>
 
           <div className="nav-cta">
-            <Button href="tel:+13105914768">Call</Button>
+            <Button href={`tel:${CONTACT_PHONE}`}>Call</Button>
             <Button variant="primary" to="/contact">Free Quote</Button>
           </div>
 
@@ -69,7 +70,7 @@ export default function Navbar() {
           <NavLink key={to} to={to} className="nav-mobile-link" onClick={closeMenu}>{label}</NavLink>
         ))}
         <div className="nav-mobile-cta">
-          <Button href="tel:+13105914768" onClick={closeMenu}>Call</Button>
+          <Button href={`tel:${CONTACT_PHONE}`} onClick={closeMenu}>Call</Button>
           <Button variant="primary" to="/contact" onClick={closeMenu}>Free Quote</Button>
         </div>
       </nav>

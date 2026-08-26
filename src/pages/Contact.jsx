@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Section from "../components/Section.jsx";
 import Button from "../components/Button.jsx";
 import { Floatie, Starfish } from "../components/PoolSprites.jsx";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "../siteConfig.js";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -18,8 +19,20 @@ export default function Contact() {
 
   function onSubmit(e) {
     e.preventDefault();
-    // For now: just show payload. Later: send to EmailJS, Formspree, Netlify Forms, or your Node API.
-    alert("Submitted! (wire this to email/backend next)\n\n" + JSON.stringify(form, null, 2));
+    const subject = `Pool quote request — ${form.name}${form.city ? ` (${form.city})` : ""}`;
+    const body = [
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Email: ${form.email || "—"}`,
+      `City / Area: ${form.city || "—"}`,
+      "",
+      "What they need:",
+      form.message,
+    ].join("\n");
+    // Hands the filled-in request to the visitor's own mail app, addressed to us.
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -37,9 +50,19 @@ export default function Contact() {
             Fastest response is usually text.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <Button variant="primary" href="sms:+13105914768">Text a Photo</Button>
-            <Button href="tel:+13105914768">Call</Button>
-            <Button href="mailto:brysongalindo@me.com">Email</Button>
+            <Button variant="primary" href={`sms:${CONTACT_PHONE}`}>Text a Photo</Button>
+            <Button href={`tel:${CONTACT_PHONE}`}>Call</Button>
+            <Button href={`mailto:${CONTACT_EMAIL}`}>Email</Button>
+          </div>
+          <div style={{ marginTop: 12, fontSize: 14, lineHeight: 1.8 }}>
+            <div>
+              <span style={{ color: "var(--muted)" }}>Call or text: </span>
+              <a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a>
+            </div>
+            <div>
+              <span style={{ color: "var(--muted)" }}>Email: </span>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </div>
           </div>
           <div className="item" style={{ marginTop: 14 }}>
             <h3 style={{ marginTop: 0 }}>What to include</h3>
@@ -74,11 +97,8 @@ export default function Contact() {
             />
           </div>
 
-          <div style={{ marginTop: 12, display: "flex", gap: 10, alignItems: "center" }}>
+          <div style={{ marginTop: 12 }}>
             <Button variant="primary" type="submit" arrow>Send</Button>
-            <span style={{ color: "var(--muted)", fontSize: 13 }}>
-              (We’ll wire this to email next)
-            </span>
           </div>
         </form>
       </div>
