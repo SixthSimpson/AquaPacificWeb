@@ -5,9 +5,10 @@ import Button from "./Button.jsx";
 
 const links = [
   ["/services", "Services"],
-  ["/pricing", "Pricing"],
-  ["/gallery", "Gallery"],
-  ["/reviews", "Reviews"],
+  // TEMPORARILY DISABLED
+  // ["/pricing", "Pricing"],
+  // ["/gallery", "Gallery"],
+  // ["/reviews", "Reviews"],
   ["/contact", "Contact"],
 ];
 

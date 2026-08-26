@@ -155,13 +155,16 @@
   .nav-inner{
     display:flex;
     align-items:center;
-    justify-content:space-between;
+    gap: 10px;
     padding: 5px 0;
   }
   .brand{
     display: flex;
     gap: 14px;
     align-items: center;
+    /* pushes every following item into one group on the right, so the
+       header reads the same no matter how many nav links are enabled */
+    margin-right: auto;
     transition: opacity 0.3s ease;
   }
   .brand:hover{
@@ -232,6 +235,7 @@
     display:flex;
     gap:10px;
     align-items:center;
+    margin-left: 12px;
   }
 
   /* ---- Hamburger toggle (mobile only) ---- */

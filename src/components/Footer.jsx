@@ -34,12 +34,11 @@ export default function Footer() {
           <b>Quick Links</b>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
             <Button to="/services">Services</Button>
+            {/* TEMPORARILY DISABLED
             <Button to="/pricing">Pricing</Button>
+            */}
             <Button to="/contact">Contact</Button>
           </div>
-          <small style={{ display: "block", marginTop: 10 }}>
-            Licensed/insured: add your info here.
-          </small>
         </div>
       </div>
     </footer>
